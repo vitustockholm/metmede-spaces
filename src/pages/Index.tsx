@@ -161,7 +161,7 @@ const Index = () => {
         {/* RIGHT — Apgyvendinimas */}
         <Link
           to="/patalpu-nuoma-darbuotojams"
-          className="group relative flex-1 flex items-end overflow-hidden cursor-pointer"
+          className="split-panel group relative flex-1 flex items-end overflow-hidden cursor-pointer"
         >
           <img
             src={apgyvendinimasHero}
