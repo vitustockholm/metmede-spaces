@@ -154,82 +154,85 @@ const Index = () => {
       {/* ===== MOBILE & TABLET: Stacked vertical layout ===== */}
       <div className="flex flex-col lg:hidden min-h-screen w-full overflow-x-hidden">
         {/* Top bar with logo */}
-        <div className="bg-card px-6 py-5 flex items-center justify-between">
+        <div className="bg-card px-4 py-4 md:px-8 md:py-5 flex items-center justify-between border-b border-border">
           <Link to="/">
-            <img src={logo} alt="Metmedė logotipas" className="h-10 md:h-12 w-auto" />
+            <img src={logo} alt="Metmedė logotipas" className="h-9 md:h-12 w-auto" />
           </Link>
-          <nav className="flex gap-4 md:gap-6 text-[10px] md:text-xs tracking-[0.15em] uppercase text-muted-foreground">
+          <nav className="flex gap-3 md:gap-6 text-[10px] md:text-xs tracking-[0.12em] md:tracking-[0.15em] uppercase text-muted-foreground">
             <Link to="/apie-mus" className="hover:text-primary transition-colors">Apie mus</Link>
             <Link to="/naujienos" className="hover:text-primary transition-colors">Naujienos</Link>
             <Link to="/kontaktai" className="hover:text-primary transition-colors">Kontaktai</Link>
           </nav>
         </div>
 
-        {/* Panel 1 — Gamybinės patalpos */}
-        <Link
-          to="/gamybiniu-patalpu-nuoma"
-          className="group relative flex items-end overflow-hidden cursor-pointer h-[45vh] md:h-[50vh]"
-        >
-          <img
-            src={gamybinesHero}
-            alt="Gamybinių ir sandėliavimo patalpų nuoma Vilniuje – Metmedė"
-            className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
-            loading="eager"
-          />
-          <div className="absolute inset-0 bg-foreground/40 group-hover:bg-foreground/50 transition-colors duration-500" />
-          <div className="relative z-10 w-full p-6 md:p-10">
-            <div className="border border-primary-foreground/30 bg-primary-foreground/10 backdrop-blur-sm px-6 py-4 md:px-8 md:py-6 inline-block">
-              <h2 className="text-lg md:text-xl font-heading font-semibold text-primary-foreground tracking-wide uppercase flex items-center gap-3">
-                Gamybinės patalpos
-                <ArrowRight className="h-4 w-4 md:h-5 md:w-5" />
-              </h2>
-              <p className="text-xs md:text-sm text-primary-foreground/70 mt-1">Ilgalaikė nuoma verslui</p>
+        {/* Panels container — stacked on mobile, side-by-side on tablet */}
+        <div className="flex flex-col md:flex-row md:h-[70vh] flex-1">
+          {/* Panel 1 — Gamybinės patalpos */}
+          <Link
+            to="/gamybiniu-patalpu-nuoma"
+            className="group relative flex items-end overflow-hidden cursor-pointer h-[42vh] md:h-auto md:flex-1"
+          >
+            <img
+              src={gamybinesHero}
+              alt="Gamybinių ir sandėliavimo patalpų nuoma Vilniuje – Metmedė"
+              className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+              loading="eager"
+            />
+            <div className="absolute inset-0 bg-foreground/45 group-hover:bg-foreground/55 transition-colors duration-500" />
+            <div className="relative z-10 w-full p-5 md:p-8">
+              <div className="border border-primary-foreground/30 bg-primary-foreground/10 backdrop-blur-sm px-5 py-3.5 md:px-8 md:py-5 inline-block">
+                <h2 className="text-base md:text-xl font-heading font-semibold text-primary-foreground tracking-wide uppercase flex items-center gap-2 md:gap-3">
+                  Gamybinės patalpos
+                  <ArrowRight className="h-4 w-4 md:h-5 md:w-5" />
+                </h2>
+                <p className="text-[11px] md:text-sm text-primary-foreground/70 mt-0.5 md:mt-1">Ilgalaikė nuoma verslui</p>
+              </div>
             </div>
-          </div>
-        </Link>
+          </Link>
 
-        {/* Panel 2 — Apgyvendinimas */}
-        <Link
-          to="/patalpu-nuoma-darbuotojams"
-          className="group relative flex items-end overflow-hidden cursor-pointer h-[45vh] md:h-[50vh]"
-        >
-          <img
-            src={apgyvendinimasHero}
-            alt="Darbuotojų apgyvendinimas Vilniuje – butų nuoma brigadoms Metmedė"
-            className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
-            loading="eager"
-          />
-          <div className="absolute inset-0 bg-foreground/40 group-hover:bg-foreground/50 transition-colors duration-500" />
-          <div className="relative z-10 w-full p-6 md:p-10 flex justify-end">
-            <div className="border border-primary-foreground/30 bg-primary-foreground/10 backdrop-blur-sm px-6 py-4 md:px-8 md:py-6 inline-block">
-              <h2 className="text-lg md:text-xl font-heading font-semibold text-primary-foreground tracking-wide uppercase flex items-center gap-3">
-                Apgyvendinimas
-                <ArrowRight className="h-4 w-4 md:h-5 md:w-5" />
-              </h2>
-              <p className="text-xs md:text-sm text-primary-foreground/70 mt-1">Trumpalaikė nuoma darbuotojams</p>
+          {/* Panel 2 — Apgyvendinimas */}
+          <Link
+            to="/patalpu-nuoma-darbuotojams"
+            className="group relative flex items-end overflow-hidden cursor-pointer h-[42vh] md:h-auto md:flex-1"
+          >
+            <img
+              src={apgyvendinimasHero}
+              alt="Darbuotojų apgyvendinimas Vilniuje – butų nuoma brigadoms Metmedė"
+              className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+              loading="eager"
+            />
+            <div className="absolute inset-0 bg-foreground/45 group-hover:bg-foreground/55 transition-colors duration-500" />
+            <div className="relative z-10 w-full p-5 md:p-8">
+              <div className="border border-primary-foreground/30 bg-primary-foreground/10 backdrop-blur-sm px-5 py-3.5 md:px-8 md:py-5 inline-block">
+                <h2 className="text-base md:text-xl font-heading font-semibold text-primary-foreground tracking-wide uppercase flex items-center gap-2 md:gap-3">
+                  Apgyvendinimas
+                  <ArrowRight className="h-4 w-4 md:h-5 md:w-5" />
+                </h2>
+                <p className="text-[11px] md:text-sm text-primary-foreground/70 mt-0.5 md:mt-1">Trumpalaikė nuoma darbuotojams</p>
+              </div>
             </div>
-          </div>
-        </Link>
+          </Link>
+        </div>
 
         {/* Bottom info */}
-        <div className="bg-card px-6 py-8 md:py-10 text-center space-y-5">
+        <div className="bg-card px-5 py-6 md:px-8 md:py-8 text-center space-y-4">
           <p className="text-[10px] tracking-[0.3em] uppercase text-muted-foreground">Nuo 1997 metų</p>
-          <div className="flex items-center justify-center gap-2 text-sm text-muted-foreground">
-            <MapPin className="h-4 w-4 text-primary shrink-0" />
+          <div className="flex items-center justify-center gap-2 text-xs md:text-sm text-muted-foreground">
+            <MapPin className="h-3.5 w-3.5 md:h-4 md:w-4 text-primary shrink-0" />
             <span>Rudaminos g. 1A, Skaidiškės, Vilniaus r.</span>
           </div>
-          <div className="flex flex-col md:flex-row items-center justify-center gap-4 text-sm">
-            <a href="tel:+37067272921" className="flex items-center gap-2 text-foreground hover:text-primary transition-colors">
-              <Phone className="h-3.5 w-3.5" />+370 672 72921
+          <div className="flex flex-col md:flex-row items-center justify-center gap-3 md:gap-5 text-xs md:text-sm">
+            <a href="tel:+37067272921" className="flex items-center gap-1.5 text-foreground hover:text-primary transition-colors">
+              <Phone className="h-3 w-3 md:h-3.5 md:w-3.5" />+370 672 72921
             </a>
-            <a href="tel:+37061038421" className="flex items-center gap-2 text-foreground hover:text-primary transition-colors">
-              <Phone className="h-3.5 w-3.5" />+370 610 38421
+            <a href="tel:+37061038421" className="flex items-center gap-1.5 text-foreground hover:text-primary transition-colors">
+              <Phone className="h-3 w-3 md:h-3.5 md:w-3.5" />+370 610 38421
             </a>
-            <a href="mailto:info@metmede.lt" className="flex items-center gap-2 text-muted-foreground hover:text-primary transition-colors">
-              <Mail className="h-3.5 w-3.5" />info@metmede.lt
+            <a href="mailto:info@metmede.lt" className="flex items-center gap-1.5 text-muted-foreground hover:text-primary transition-colors">
+              <Mail className="h-3 w-3 md:h-3.5 md:w-3.5" />info@metmede.lt
             </a>
           </div>
-          <img src={stipriausiBadge} alt="Stipriausi Lietuvoje sertifikatas" className="h-12 w-auto opacity-60 mx-auto" loading="lazy" />
+          <img src={stipriausiBadge} alt="Stipriausi Lietuvoje sertifikatas" className="h-10 md:h-12 w-auto opacity-60 mx-auto" loading="lazy" />
           <p className="text-[10px] text-muted-foreground/50">© {new Date().getFullYear()} UAB Metmedė</p>
         </div>
       </div>
