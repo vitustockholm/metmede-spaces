@@ -177,10 +177,10 @@ const ApgyvendinimasPage = () => {
             </a>
           </div>
           <Link
-            to="/kontaktai"
+            to="/kontaktai?tema=apgyvendinimas"
             className="inline-flex items-center gap-2 bg-primary-foreground text-primary px-8 py-4 text-sm font-medium tracking-wide uppercase hover:bg-primary-foreground/90 transition-colors"
           >
-            Susisiekti
+            Užsakyti
             <ArrowRight className="h-4 w-4" />
           </Link>
         </div>
