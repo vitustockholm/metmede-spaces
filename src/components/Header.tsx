@@ -4,10 +4,9 @@ import { Menu, X, Phone } from "lucide-react";
 import logo from "@/assets/logo.png";
 
 const navItems = [
-  { label: "Pradžia", href: "/" },
-  { label: "Apie mus", href: "/apie-mus" },
-  { label: "Gamybinės patalpos", href: "/gamybiniu-patalpu-nuoma" },
   { label: "Apgyvendinimas", href: "/patalpu-nuoma-darbuotojams" },
+  { label: "Gamybinės patalpos", href: "/gamybiniu-patalpu-nuoma" },
+  { label: "Apie mus", href: "/apie-mus" },
   { label: "Naujienos", href: "/naujienos" },
   { label: "Kontaktai", href: "/kontaktai" },
 ];
